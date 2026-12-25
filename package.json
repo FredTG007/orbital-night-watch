@@ -1,0 +1,36 @@
+{
+  "name": "orbital-night-watch",
+  "version": "1.0.0",
+  "description": "Orbital Night Watch — real-time 3D Earth & satellite observatory (Three.js, offline)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/orbital.test.mjs",
+    "verify": "node tests/verify.mjs"
+  },
+  "keywords": [
+    "threejs",
+    "webgl2",
+    "earth",
+    "satellites",
+    "orbital-mechanics",
+    "procedural",
+    "offline"
+  ],
+  "author": "Fred Osei-Adu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FredTG007/orbital-night-watch.git"
+  },
+  "type": "module",
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
