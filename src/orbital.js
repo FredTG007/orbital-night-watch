@@ -12,6 +12,16 @@ export const TWO_PI = Math.PI * 2;
 
 const wrap2pi = (x) => ((x % TWO_PI) + TWO_PI) % TWO_PI;
 
+/**
+ * Resolve a user-supplied simulation time (URL `?t=` / debug hook) to epoch ms.
+ * Accepts a finite number or a Date.parse-able string; anything else (missing,
+ * malformed, out of range) falls back, so the sim never runs on NaN time.
+ */
+export function parseSimTime(value, fallback) {
+  const ms = typeof value === 'number' ? value : value ? Date.parse(value) : NaN;
+  return Number.isFinite(ms) && Math.abs(ms) <= 8.64e15 ? ms : fallback;
+}
+
 export function julianDate(ms) {
   return ms / 86400000 + 2440587.5;
 }
