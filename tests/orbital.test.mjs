@@ -153,3 +153,19 @@ test('catalog: counts, altitudes and GEO sub-satellite longitudes', () => {
     close(p.lat, 0, 1e-9);
   }
 });
+
+test('?t= start time: malformed / missing values fall back instead of producing NaN sim time', async () => {
+  // main.js seeds state.simTime from ?t=; a NaN there makes updateClock() throw
+  // "Invalid time value" before the render loop starts (app stuck on boot screen).
+  const { parseSimTime } = await import('../src/orbital.js');
+  assert.equal(typeof parseSimTime, 'function', 'orbital.js must export parseSimTime');
+  const now = Date.UTC(2026, 11, 28, 12);
+  assert.equal(parseSimTime('2026-12-24T18:30:00Z', now), Date.UTC(2026, 11, 24, 18, 30));
+  assert.equal(parseSimTime(CATALOG_EPOCH, now), CATALOG_EPOCH);
+  for (const bad of [null, undefined, '', 'garbage', '2026-13-40', '1766600000000', NaN, Infinity, 9e15]) {
+    const t = parseSimTime(bad, now);
+    assert.equal(t, now, `fallback for ${String(bad)}`);
+    assert.doesNotThrow(() => new Date(t).toISOString());
+    assert.ok(Number.isFinite(gmst(t)) && Number.isFinite(subSolarPoint(t).lon));
+  }
+});

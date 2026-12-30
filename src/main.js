@@ -70,7 +70,7 @@ composer.addPass(new OutputPass());
    ========================================================================= */
 const startParam = params.get('t');
 const state = {
-  simTime: startParam ? Date.parse(startParam) : Date.now(),
+  simTime: O.parseSimTime(startParam, Date.now()),
   warp: 10,
   playing: true,
   selected: null,
@@ -1149,7 +1149,7 @@ window.__ORBITAL_DEBUG__ = {
   },
   satIds: () => sats.map((s) => s.def.id),
   dawnCandidates: () => lastDawnCands,
-  setTime: (v) => { state.simTime = typeof v === 'number' ? v : Date.parse(v); propagateAll(state.simTime); for (const o of orbitLines) rebuildOrbit(o, state.simTime); },
+  setTime: (v) => { state.simTime = O.parseSimTime(v, state.simTime); propagateAll(state.simTime); for (const o of orbitLines) rebuildOrbit(o, state.simTime); },
   setWarp: (w) => setWarp(w),
   select: (id) => select(id),
   preset: (name, instant = false) => applyPreset(name, { instant }),
